@@ -1,0 +1,14 @@
+# Which machine type does GitHub give us right now? (31 Dec 2026, nothing is published here)
+name: Probe
+on: workflow_dispatch
+permissions: {}
+jobs:
+  p:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-slim, ubuntu-22.04, ubuntu-26.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 2
+    steps:
+      - run: echo ok
